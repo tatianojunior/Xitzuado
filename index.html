@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel do Zoeiro</title>
+<meta name="claude:search" content="Simulador visual de painel de cheats no estilo Free Fire, só de brincadeira. Tem abas, chaves e sliders animados que não interferem em nenhum jogo.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--r:#ff2946;--b:#1f8bff;--m:#8d97a8;--l:#2b303b;--t:#edf0f6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{display:grid;place-items:center;background:radial-gradient(circle at 0 0,#ff294630,transparent 45%),radial-gradient(circle at 100% 100%,#1f8bff30,transparent 45%),#07080b;color:var(--t);font:600 16px Rajdhani,system-ui,sans-serif;padding:8px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.win{width:100%;max-width:520px;height:100%;max-height:640px;display:flex;flex-direction:column;border:1px solid transparent;border-radius:16px 4px;background:linear-gradient(#0e1015f2,#0e1015f2) padding-box,linear-gradient(135deg,var(--r),var(--l) 45%,var(--b)) border-box;box-shadow:-8px 0 36px #ff294633,8px 0 36px #1f8bff33;overflow:hidden;animation:in .5s cubic-bezier(.2,.9,.3,1.2);transition:max-width .3s,max-height .3s,border-radius .3s}
+.win.big{max-width:100%;max-height:100%}.win.min{max-height:64px}
+@keyframes in{from{opacity:0;transform:scale(.92)}}
+header{height:62px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;border-bottom:1px solid var(--l);background:linear-gradient(#1d212b,#11141a)}
+h1{font:700 17px 'Chakra Petch',sans-serif;line-height:1.1;flex:1}
+h1 small{display:block;font:600 12px Rajdhani;color:var(--m)}
+h1 i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e58a;box-shadow:0 0 8px #35e58a;margin-right:5px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+header button{width:32px;height:32px;border:1px solid var(--l);border-radius:8px 2px}
+header button:hover{border-color:var(--r);box-shadow:0 0 10px #ff294666}
+.body{flex:1;display:flex;min-height:0}
+nav{width:78px;flex:none;border-right:1px solid var(--l);background:#0a0c10;overflow:auto}
+nav button{width:100%;padding:11px 2px;display:grid;justify-items:center;gap:5px;font-size:12px;color:var(--m);border-left:3px solid transparent;transition:.25s}
+nav button[aria-selected=true]{color:var(--t);border-color:var(--r);background:linear-gradient(90deg,#ff294633,transparent)}
+nav button[aria-selected=true] svg{stroke:var(--r);filter:drop-shadow(0 0 5px var(--r))}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+main{flex:1;overflow:auto;padding:12px;background:repeating-linear-gradient(0deg,transparent 0 23px,#ffffff06 23px 24px)}
+h2{font:700 20px 'Chakra Petch';margin-bottom:10px}
+.card{display:flex;align-items:center;gap:10px;padding:13px;margin-bottom:9px;border:1px solid var(--l);border-radius:12px 3px;background:linear-gradient(135deg,#1c2029e6,#12151be6);box-shadow:inset 0 1px #ffffff12,0 6px 14px #0008;transition:.25s;animation:slide .35s backwards}
+.card:nth-child(3){animation-delay:.06s}.card:nth-child(4){animation-delay:.12s}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}}
+.card:has(:checked){border-color:var(--r);box-shadow:inset 3px 0 var(--r),0 0 18px #ff294640}
+.card span{flex:1;line-height:1.15}.card em{display:block;font-style:normal;font-size:13px;color:var(--m)}
+.sw{appearance:none;width:48px;height:26px;flex:none;border-radius:20px;background:#343a47;position:relative;transition:.25s;cursor:pointer}
+.sw::after{content:"";position:absolute;width:20px;height:20px;top:3px;left:3px;border-radius:50%;background:linear-gradient(#fff,#aab2c0);transition:.3s cubic-bezier(.3,1.5,.5,1)}
+.sw:checked{background:var(--r);box-shadow:0 0 14px var(--r)}.sw:checked::after{left:25px}
+.sl{display:block}.sl b{float:right;color:var(--b)}
+.sl input{width:100%;appearance:none;height:5px;margin-top:14px;border-radius:5px;background:linear-gradient(90deg,var(--b) var(--v),#343a47 var(--v))}
+.sl input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;transform:rotate(45deg);background:#dfe8f5;border:3px solid var(--b);box-shadow:0 0 12px var(--b)}
+footer{flex:none;border-top:1px solid var(--l);padding:8px 12px;font-size:14px;min-height:54px;background:#0a0c10}
+footer p{color:#8fc4ff}footer small{color:#ffd23f}
+</style>
+</head>
+<body>
+<section class="win" id="w">
+<header>
+<h1>PAINEL DO ZOEIRO<small><i></i>v2.0, conexão de mentirinha</small></h1>
+<button id="mi" aria-label="Minimizar">−</button><button id="ex" aria-label="Expandir">⛶</button><button id="cl" aria-label="Fechar">✕</button>
+</header>
+<div class="body"><nav id="n" role="tablist"></nav><main id="m"></main></div>
+<footer><p id="log" aria-live="polite">Ligue uma opção.</p><small>Simulador: não faz nada em nenhum jogo.</small></footer>
+</section>
+<button id="open" hidden style="padding:14px 22px;border:1px solid var(--r);border-radius:12px 3px;box-shadow:0 0 20px #ff294666">Abrir painel</button>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[
+['AIMBOT','<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>',[['Mira automática','Gruda só na imaginação'],['Mira leve','Quase mira, quase nada'],['Sem recuo','Tremedeira continua']],[['Força da zoeira',50],['Campo de visão falso',30]]],
+['VISUAL','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',[['Ver pela parede','A parede segue firme'],['Linhas nos bots','Bots imaginários'],['Caixa nos bots','Caixa vazia']],[['Brilho do neon falso',70]]],
+['MISC','<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',[['Gira gira','Só o ícone gira'],['Pulo lunar','Gravidade normal'],['Modo invisível','Todo mundo te vê']],[['Velocidade do giro',40]]],
+['CONFIG','<path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4"/>',[['Perfil sniper','De enfeite'],['Perfil rush','Também de enfeite']],[['Sensibilidade fictícia',60]]],
+['SETTINGS','<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>',[['Animações reduzidas','Deixa o painel mais calmo']],[]]];
+const state={},frases=['ativado só na sua imaginação.','carregando nada com muito estilo.','efeito real: zero.','seu personagem continua errando igual.'];
+let k=0;
+function show(i){
+ [...$('n').children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+ const [name,,sw,sl]=tabs[i];
+ $('m').innerHTML='<h2>'+name+'</h2>'+sw.map(([t,d])=>`<label class="card"><span>${t}<em>${d}</em></span><input type="checkbox" role="switch" class="sw" data-n="${t}" ${state[t]?'checked':''}></label>`).join('')+sl.map(([t,v])=>{v=state[t]??v;return `<label class="card sl">${t}<b>${v}%</b><input type="range" data-n="${t}" value="${v}" style="--v:${v}%"></label>`}).join('');
+}
+tabs.forEach(([name,icon],i)=>{const b=document.createElement('button');b.role='tab';b.innerHTML=`<svg viewBox="0 0 24 24">${icon}</svg>${name}`;b.onclick=()=>show(i);$('n').append(b)});
+$('m').oninput=e=>{
+ const c=e.target,t=c.dataset.n;
+ if(c.type==='range'){state[t]=c.value;c.style.setProperty('--v',c.value+'%');c.previousElementSibling.textContent=c.value+'%';$('log').textContent=t+': '+c.value+'% de pura zoeira.';return}
+ state[t]=c.checked;
+ $('log').textContent=t+(c.checked?': '+frases[k++%frases.length]:' desligado. Nada mudou.');
+ if(t==='Animações reduzidas'){let s=$('calm');if(c.checked){s=document.createElement('style');s.id='calm';s.textContent='*,*::after{animation:none!important;transition:none!important}';document.head.append(s)}else s?.remove()}
+};
+$('mi').onclick=()=>{$('w').classList.remove('big');$('w').classList.toggle('min')};
+$('ex').onclick=()=>{$('w').classList.remove('min');$('w').classList.toggle('big')};
+$('cl').onclick=()=>{$('w').hidden=true;$('open').hidden=false};
+$('open').onclick=()=>{$('w').hidden=false;$('open').hidden=true};
+show(0);
+</script>
+<style>[hidden]{display:none!important}</style>
+</body>
+</html>
